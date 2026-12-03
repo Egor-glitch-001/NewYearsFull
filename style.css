@@ -1,0 +1,390 @@
+/* --- БАЗОВЫЕ СТИЛИ СТРАНИЦЫ --- */
+body {
+  margin: 0;
+  padding: 40px 20px; /* отступы по краям */
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* было center */
+  align-items: center;
+  font-family: "Montserrat", sans-serif;
+  color: white;
+  overflow-y: auto;
+  box-sizing: border-box; /* важно! чтобы padding не увеличивал ширину */
+}
+
+/* --- НАША ОТКРЫТКА --- */
+.card {
+  margin-top: 40px;
+  background: rgba(255, 255, 255, 0.1); /* Полупрозрачный белый фон */
+  backdrop-filter: blur(10px); /* Эффект матового стекла */
+  padding: 40px 60px;
+  border-radius: 20px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  z-index: 10; /* Чтобы открытка была ПЕРЕД снежинками */
+  position: relative;
+}
+
+h1 {
+  font-family: "Great Vibes", cursive; /* Рукописный шрифт */
+  font-size: 4rem;
+  margin: 0;
+  color: #ffd700; /* Золотой цвет */
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+p {
+  font-size: 1.2rem;
+  margin-top: 10px;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+/* --- СНЕЖИНКИ --- */
+.snowflake {
+  position: fixed; /* Фиксируем относительно экрана */
+  top: -10vh; /* Начинаем чуть выше верхнего края экрана */
+  color: white;
+  font-size: 1.5em;
+  user-select: none; /* Чтобы снег нельзя было выделить мышкой */
+  z-index: 1; /* Снежинки летят ПОД открыткой */
+
+  /* ПРИМЕНЯЕМ АНИМАЦИЮ: имя, время, тип, повторение */
+  animation: fall linear infinite;
+}
+
+/* --- САМА АНИМАЦИЯ ПАДЕНИЯ (ТО САМОЕ @keyframes) --- */
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1; /* Видимые в начале */
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg); /* Улетают вниз и крутятся */
+    opacity: 0.2; /* Становятся полупрозрачными к низу */
+  }
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 40px;
+  width: 100%;
+}
+
+.card-buttons {
+  background: rgba(255, 255, 255, 0.1); /* Полупрозрачный белый фон */
+  backdrop-filter: blur(10px); /* Эффект матового стекла */
+  padding: 40px 60px;
+  border-radius: 20px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+button {
+  font-size: 16px;
+  border: 1px solid snow;
+  padding: 15px;
+  border-radius: 20px;
+  background: none;
+  font-family: "Montserrat", sans-serif;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: rgba(
+    255,
+    255,
+    255,
+    0.3
+  ); /* Полупрозрачный белый фон при наведении */
+  color: black;
+  border: 1px solid rgba(
+    255,
+    255,
+    255,
+    0.3
+  );
+}
+
+/* Анимация плавного появления */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px); /* Слегка сдвинут вниз */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0); /* Встает на свое место */
+  }
+}
+
+/* Применяем анимацию к блоку предсказания */
+#prediction {
+  font-size: 1.3rem;
+  margin-top: 20px;
+  font-weight: 400;
+  color: #ffd700; /* Золотой цвет для текста пожелания */
+  /* Анимация сработает каждый раз, когда мы меняем класс, но есть хитрость... */
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+/* Контент */
+img {
+  width: 100%;
+}
+
+/* Контейнер для фильмов */
+.block_1, .block_1_2 {
+  display: flex;
+  flex-wrap: wrap; /* Разрешаем перенос на новую строку на маленьких экранах */
+  justify-content: center; /* Центрируем карточки в ряду */
+  gap: 50px; /* Красивые отступы между карточками */
+  width: 100%;
+  max-width: 1000px; /* Ограничиваем общую ширину, чтобы на огромных мониторах не разъезжались */
+}
+.hidden {
+  max-height: 0;
+  padding: 0;
+  margin: 0;
+  opacity: 0; /* Дополнительно: делаем прозрачным */
+  transition: max-height 0.5s ease, opacity 0.5s ease;
+}
+
+
+/* Сама карточка фильма */
+.movie {
+  flex: 1 1 200px;
+  max-width: 250px;
+
+  background: rgba(
+    255,
+    255,
+    255,
+    0.05
+  ); /* Легкий фон, как у наших стеклянных карточек */
+  border-radius: 15px;
+  padding: 15px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  /* Анимация появления */
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Картинка внутри карточки */
+.movie img {
+  width: 100%;
+  height: 220px; /* Фиксированная высота для всех картинок */
+  object-fit: cover; /* Обрезаем картинку, сохраняя пропорции */
+  border-radius: 10px;
+  margin-bottom: 10px;
+  transition: transform 0.3s ease;
+  flex-shrink: 0; /* Картинка не сжимается */
+}
+.movie img:hover {
+  transform: scale(1.2);
+}
+
+/* Текст внутри карточки */
+.movie h3 {
+  margin: 10px 0 5px;
+  font-size: 18px;
+  color: #ffd700; /* Золотой заголовок */
+}
+
+.movie p {
+  font-size: 14px;
+  color: #e0e0e0;
+  text-align: center;
+  margin: 0 0 8px 0;
+  flex-grow: 1; /* Текст занимает всё оставшееся пространство */
+}
+
+.atmosphere {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 800px; /* Чтобы на больших экранах не был гигантским */
+  margin-top: 30px;
+}
+
+.atmosphere iframe {
+  border-radius: 15px; /* Скругляем углы самого видео */
+  margin-top: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.atmosphere h3 {
+  font-family: "Great Vibes", cursive;
+  font-size: 2.5rem;
+  color: #ffd700;
+  margin: 0 0 10px 0;
+}
+
+/* Контейнер таймера */
+.timer-container {
+  text-align: center;
+  margin: 40px 0;
+}
+
+.timer-container h3 {
+  font-family: "Great Vibes", cursive;
+  font-size: 2rem;
+  color: #ffd700;
+  margin: 0 0 20px 0;
+}
+
+/* Ряд с блоками — вот здесь магия "в строчку" */
+.timer-row {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+/* Каждый блок */
+.timer-block {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 15px 20px;
+  min-width: 70px;
+}
+
+/* Цифры */
+.timer-block span:first-child {
+  display: block;
+  font-size: 2rem;
+  color: white;
+}
+
+/* Подписи */
+.timer-block .label {
+  display: block;
+  font-size: 0.85rem;
+  color: #e0e0e0;
+  margin-top: 4px;
+}
+
+
+/* Блок с рецептами */
+.eat {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 1200px;
+    margin: 40px 0;
+}
+
+.eat h2 {
+    font-family: "Great Vibes", cursive;
+    font-size: 3rem;
+    color: #ffd700;
+    margin: 0 0 40px 0;
+}
+
+/* Контейнер для карточек */
+.recipe-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    width: 100%;
+}
+
+/* Карточка рецепта */
+.recipe-card {
+    flex: 1 1 280px;
+    max-width: 350px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+    padding: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.recipe-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Эмодзи-иконка */
+.recipe-icon {
+    font-size: 3.5rem;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* Заголовок рецепта */
+.recipe-card h3 {
+    font-family: "Great Vibes", cursive;
+    font-size: 1.8rem;
+    color: #ffd700;
+    text-align: center;
+    margin: 0 0 10px 0;
+}
+
+/* Описание */
+.recipe-desc {
+    font-size: 0.95rem;
+    color: #e0e0e0;
+    text-align: center;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+/* Подзаголовки (Ингредиенты, Приготовление) */
+.recipe-card h4 {
+    font-size: 1rem;
+    color: white;
+    margin: 15px 0 10px 0;
+    font-weight: 600;
+}
+
+/* Списки */
+.recipe-card ul, .recipe-card ol {
+    padding-left: 25px;
+    font-size: 0.9rem;
+    color: #d0d0d0;
+    margin: 0;
+}
+
+.recipe-card li {
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+/* Время приготовления */
+.recipe-time {
+    text-align: center;
+    color: #ffd700;
+    font-weight: bold;
+    font-size: 1rem;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
